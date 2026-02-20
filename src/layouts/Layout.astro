@@ -1,0 +1,124 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = '러너메이커 | 16주 파이썬 PBL 포트폴리오', description = '5D PBL 방법론으로 설계한 16주 pygame 러너 게임 커리큘럼. AI/SW 전문강사 포트폴리오' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Open Graph -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1E1B4B" />
+</head>
+<body class="antialiased">
+  <slot />
+  <!-- Scroll reveal script -->
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Stagger children
+          const children = entry.target.querySelectorAll('[data-stagger]');
+          children.forEach((child, i) => {
+            (child as HTMLElement).style.transitionDelay = `${i * 100}ms`;
+            child.classList.add('visible');
+          });
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Sticky nav
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) nav?.classList.add('nav-scrolled');
+      else nav?.classList.remove('nav-scrolled');
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      mobileMenu?.classList.toggle('hidden');
+    });
+
+    // Accordion
+    document.querySelectorAll('.accordion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling as HTMLElement;
+        const icon = btn.querySelector('.accordion-icon') as HTMLElement;
+        const isOpen = content.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+        document.querySelectorAll('.accordion-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+        // Open clicked
+        if (!isOpen) {
+          content.classList.add('open');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        }
+      });
+    });
+
+    // Count-up animation
+    function animateCount(el: HTMLElement) {
+      const target = parseFloat(el.dataset.target || '0');
+      const suffix = el.dataset.suffix || '';
+      const duration = 1800;
+      const start = performance.now();
+      const isDecimal = target % 1 !== 0;
+
+      function update(time: number) {
+        const elapsed = time - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = isDecimal ? current.toFixed(1) + suffix : Math.floor(current) + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target as HTMLElement);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+    // Tab switching for artifacts
+    document.querySelectorAll('[data-tab-btn]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.getAttribute('data-tab-group');
+        const target = btn.getAttribute('data-tab-btn');
+        document.querySelectorAll(`[data-tab-group="${group}"] [data-tab-btn]`)
+          .forEach(b => b.classList.remove('active-tab'));
+        btn.classList.add('active-tab');
+        document.querySelectorAll(`[data-tab-pane][data-tab-group="${group}"]`)
+          .forEach(p => (p as HTMLElement).style.display = 'none');
+        const pane = document.querySelector(`[data-tab-pane="${target}"][data-tab-group="${group}"]`) as HTMLElement;
+        if (pane) pane.style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+---
+---
+<section id="hero" class="min-h-screen bg-hero-gradient flex items-center pt-16 overflow-hidden relative">
+  <!-- Animated background grid -->
+  <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+  <!-- Floating particles -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden">
+    {Array.from({length:12}).map((_, i) => (
+      <div class="absolute rounded-full opacity-20"
+        style={`width:${[6,8,10,5,12,7,9,6,11,8,5,10][i]}px; height:${[6,8,10,5,12,7,9,6,11,8,5,10][i]}px; background:white; left:${[5,15,25,35,45,55,65,75,85,20,60,80][i]}%; top:${[10,25,15,40,20,50,30,60,45,70,35,80][i]}%; animation: pulse ${2+i*0.3}s ease-in-out infinite alternate;`}>
+      </div>
+    ))}
+  </div>
+
+  <div class="section-wrapper relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left: Text -->
+      <div class="text-white space-y-6">
+        <!-- Badge -->
+        <div class="flex gap-2 flex-wrap">
+          <span class="badge bg-accent/20 text-accent border border-accent/30">🎮 pygame</span>
+          <span class="badge bg-secondary/20 text-secondary border border-secondary/30">📚 5D PBL</span>
+          <span class="badge bg-primary-light/20 text-blue-200 border border-blue-400/30">⏱️ 16차시</span>
+        </div>
+
+        <!-- Main heading -->
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight">
+          <span class="text-white">게임으로</span><br/>
+          <span class="text-accent">배우는 파이썬</span><br/>
+          <span class="text-blue-200">16주 PBL 여정</span>
+        </h1>
+
+        <!-- Terminal-style tagline -->
+        <div class="bg-black/30 backdrop-blur-sm rounded-xl p-4 font-mono text-sm border border-white/10 max-w-lg">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+            <span class="text-slate-400 text-xs ml-2">runner_portfolio.py</span>
+          </div>
+          <div class="text-green-400">
+            <span class="text-slate-400">&gt;&gt;&gt; </span>
+            <span class="text-purple-300">print</span>
+            <span class="text-white">(</span>
+            <span class="text-green-300">"5D PBL로 만드는 나만의 러너 게임"</span>
+            <span class="text-white">)</span>
+          </div>
+          <div class="text-white mt-1 ml-4">5D PBL로 만드는 나만의 러너 게임 ▌</div>
+        </div>
+
+        <p class="text-blue-100 text-lg leading-relaxed max-w-lg">
+          <strong class="text-white">중·고등학생</strong>이 pygame으로 나만의 러너 게임을 완성하는<br/>
+          <strong class="text-accent">컴퓨팅 사고력 + 디버깅 루틴</strong> 양성 PBL 커리큘럼
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-wrap gap-4">
+          <a href="#project" class="btn-primary bg-accent hover:bg-accent-dark text-deep shadow-xl">
+            🚀 프로젝트 보기
+          </a>
+          <a href="#artifacts" class="btn-outline border-white/40 text-white hover:bg-white hover:text-deep">
+            📁 제작물 다운로드
+          </a>
+        </div>
+
+        <!-- Mini stats -->
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 max-w-lg">
+          <div class="text-center">
+            <div class="text-2xl font-black text-accent">16</div>
+            <div class="text-xs text-blue-200">차시</div>
+          </div>
+          <div class="text-center border-x border-white/10">
+            <div class="text-2xl font-black text-secondary">89</div>
+            <div class="text-xs text-blue-200">TODO 개수</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl font-black text-white">5D</div>
+            <div class="text-xs text-blue-200">PBL 단계</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Game visualization -->
+      <div class="hidden lg:block">
+        <div class="relative">
+          <!-- Game window mockup -->
+          <div class="bg-black/40 backdrop-blur-sm rounded-2xl border border-white/20 overflow-hidden shadow-2xl glow">
+            <!-- Title bar -->
+            <div class="flex items-center gap-2 px-4 py-3 bg-black/30 border-b border-white/10">
+              <div class="w-3 h-3 rounded-full bg-red-400"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div class="w-3 h-3 rounded-full bg-green-400"></div>
+              <span class="ml-2 text-slate-300 text-xs font-mono">my_runner_game.py</span>
+            </div>
+            <!-- Game scene -->
+            <div class="relative bg-gradient-to-b from-slate-900 to-slate-800 h-52 overflow-hidden p-4">
+              <!-- Sky background -->
+              <div class="absolute inset-0 bg-gradient-to-b from-indigo-950 to-slate-800"></div>
+              <!-- Ground -->
+              <div class="absolute bottom-0 left-0 right-0 h-12 bg-green-800/60 border-t-2 border-green-500/40"></div>
+              <!-- Player character (pixel art style) -->
+              <div class="absolute bottom-12 left-16 w-8 h-10 relative" style="animation: bounce 0.8s ease-in-out infinite alternate;">
+                <div class="w-8 h-8 bg-yellow-400 rounded-sm border-2 border-yellow-500 flex items-center justify-center text-sm">🏃</div>
+              </div>
+              <!-- Obstacles -->
+              <div class="absolute bottom-12 right-24 w-4 h-6 bg-red-500 rounded-sm border-2 border-red-700" style="animation: none;"></div>
+              <div class="absolute bottom-12 right-48 w-3 h-8 bg-red-500 rounded-sm border-2 border-red-700"></div>
+              <!-- Score HUD -->
+              <div class="absolute top-3 left-3 right-3 flex justify-between">
+                <span class="text-white font-mono text-xs bg-black/40 px-2 py-1 rounded">SCORE: 1280</span>
+                <span class="text-accent font-mono text-xs bg-black/40 px-2 py-1 rounded">LV.3 ⚡</span>
+              </div>
+              <!-- Ground tiles -->
+              {Array.from({length:12}).map((_,i) => (
+                <div class="absolute bottom-0 border-r border-green-600/30" style={`left:${i*8.33}%; width:8.33%; height:48px; background: repeating-linear-gradient(0deg, transparent, transparent 11px, rgba(0,128,0,0.1) 12px);`}></div>
+              ))}
+            </div>
+            <!-- Status bar -->
+            <div class="px-4 py-2 bg-black/30 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+                <span class="text-green-400 text-xs font-mono">PLAYING</span>
+              </div>
+              <span class="text-slate-400 text-xs font-mono">FPS: 60 | 난이도: 중</span>
+            </div>
+          </div>
+
+          <!-- Floating code snippets -->
+          <div class="absolute -top-4 -right-4 bg-deep rounded-xl p-3 border border-blue-500/30 shadow-xl text-xs font-mono rotate-3 w-48">
+            <div class="text-slate-400"># TODO 9-1</div>
+            <div class="text-blue-300">player_y <span class="text-white">+=</span> <span class="text-yellow-300">gravity</span></div>
+            <div class="text-green-300">jump_count <span class="text-white">=</span> <span class="text-orange-300">0</span></div>
+          </div>
+          <div class="absolute -bottom-4 -left-4 bg-deep rounded-xl p-3 border border-green-500/30 shadow-xl text-xs font-mono -rotate-2 w-48">
+            <div class="text-slate-400"># 충돌 감지 ✅</div>
+            <div class="text-purple-300">if <span class="text-white">player.rect.</span></div>
+            <div class="text-blue-300 pl-3">colliderect(obs)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 flex flex-col items-center gap-1 animate-bounce-slow">
+    <span class="text-xs">scroll</span>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+</section>

@@ -1,0 +1,115 @@
+---
+---
+<section id="about" class="py-24 bg-white">
+  <div class="section-wrapper">
+    <div class="reveal">
+      <div class="text-center mb-4">
+        <span class="badge bg-primary/10 text-primary">👋 소개</span>
+      </div>
+      <h2 class="section-title">러너메이커 팀 소개</h2>
+      <p class="section-subtitle">파이썬을 게임으로 배우는 혁신적인 PBL 커리큘럼을 설계한 교육 전문가</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-16">
+      <!-- 오수진 -->
+      <div class="reveal card p-8 hover:border-primary/30">
+        <div class="flex items-start gap-5">
+          <div class="w-16 h-16 rounded-2xl bg-blue-gradient flex items-center justify-center text-3xl shrink-0 shadow-lg">
+            👩‍💻
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="text-xl font-black text-deep">오수진</h3>
+              <span class="badge bg-blue-50 text-primary text-[10px]">PBL 설계</span>
+            </div>
+            <p class="text-slate-500 text-sm mb-3">AI/SW 전문강사 | 5D PBL 방법론 전문가</p>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              5D PBL 흐름에 따라 단계별 학습 설계를 담당했습니다.
+              학습자 중심의 커리큘럼 구성과 협업 균형을 통해
+              학생들이 스스로 성장할 수 있는 환경을 만드는 데 집중합니다.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="tag">커리큘럼 설계</span>
+              <span class="tag">5D PBL</span>
+              <span class="tag">pygame</span>
+              <span class="tag">Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 이주원 -->
+      <div class="reveal card p-8 hover:border-secondary/30">
+        <div class="flex items-start gap-5">
+          <div class="w-16 h-16 rounded-2xl bg-green-gradient flex items-center justify-center text-3xl shrink-0 shadow-lg">
+            👨‍🏫
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="text-xl font-black text-deep">이주원</h3>
+              <span class="badge bg-green-50 text-secondary text-[10px]">교수 설계</span>
+            </div>
+            <p class="text-slate-500 text-sm mb-3">AI/SW 전문강사 | 교수 설계 & 디버깅 지도</p>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              프로젝트 기반 학습을 통해 학생들의 문제 해결 능력을 확장합니다.
+              팀워크 유지와 동료 협업을 통한 학습 격차 해소,
+              실전 디버깅 루틴 정립에 전문성을 가지고 있습니다.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="tag">디버깅 지도</span>
+              <span class="tag">교수 설계</span>
+              <span class="tag">게임 개발</span>
+              <span class="tag">CT 교육</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 교육 철학 -->
+    <div class="reveal bg-gradient-to-br from-deep to-primary rounded-3xl p-8 md:p-12 text-white">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="md:col-span-2">
+          <div class="badge bg-white/20 text-white mb-4">💡 교육 철학</div>
+          <h3 class="text-2xl font-black mb-4 leading-tight">
+            "문법 암기가 아닌,<br/><span class="text-accent">게임으로 생각하는 힘"</span>
+          </h3>
+          <p class="text-blue-100 leading-relaxed mb-6">
+            파이썬을 이론으로만 배울 때 발생하는 학습 포기(코포자)를 해결하기 위해,
+            실제 작동하는 러너 게임을 만드는 과정에서 컴퓨팅 사고력과 디버깅 루틴을 자연스럽게 익히도록 설계했습니다.
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            {[
+              {icon:'🎯', title:'즉각적 피드백', desc:'코드 → 화면 변화를 바로 확인'},
+              {icon:'🔧', title:'디버깅 루틴', desc:'에러를 성장의 과정으로 인식'},
+              {icon:'🎮', title:'게임 디자인 → 코드', desc:'규칙을 파이썬으로 번역'},
+              {icon:'🤝', title:'플레이테스트', desc:'사용자 관점 경험 체득'},
+            ].map(item => (
+              <div class="flex items-start gap-3">
+                <span class="text-2xl">{item.icon}</span>
+                <div>
+                  <div class="font-bold text-sm">{item.title}</div>
+                  <div class="text-blue-200 text-xs">{item.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="bg-white/10 rounded-2xl p-4">
+            <div class="text-3xl font-black text-accent">90%+</div>
+            <div class="text-blue-200 text-sm">최종 결과물 완수율 목표</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4">
+            <div class="text-3xl font-black text-secondary">4.5</div>
+            <div class="text-blue-200 text-sm">학습 만족도 목표 (5.0 기준)</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4">
+            <div class="text-3xl font-black text-white">80%+</div>
+            <div class="text-blue-200 text-sm">플레이테스트 조작 이해율</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,191 @@
+---
+const metrics = [
+  {
+    value: 90, suffix: '%+', label: '최종 결과물 완수율',
+    desc: '게임 + 발표 완성 목표', icon: '🏆', color: 'text-accent',
+    bg: 'from-amber-400 to-orange-500', barColor: 'bg-amber-400',
+  },
+  {
+    value: 80, suffix: '%+', label: '주차별 AC 달성률',
+    desc: '완료 조건 달성 목표', icon: '✅', color: 'text-secondary',
+    bg: 'from-green-400 to-emerald-500', barColor: 'bg-green-400',
+  },
+  {
+    value: 4.5, suffix: '/5.0', label: '학습 만족도',
+    desc: '수업 만족도 목표 점수', icon: '⭐', color: 'text-primary',
+    bg: 'from-blue-400 to-indigo-500', barColor: 'bg-blue-400',
+  },
+  {
+    value: 80, suffix: '%+', label: '30초 조작 이해율',
+    desc: '플레이테스트 목표', icon: '🎮', color: 'text-rose-500',
+    bg: 'from-rose-400 to-pink-500', barColor: 'bg-rose-400',
+  },
+];
+
+const kpt = {
+  keep: [
+    '5D PBL 학습 모형으로 단계별 성장과 막막함 해소',
+    '플레이테스트를 통한 사용자 관점 경험 체득',
+    'TODO 빈칸 채우기로 점진적 학습 보장',
+    '매 차시 명확한 완료 조건(AC)으로 성취감 제공',
+  ],
+  problem: [
+    '개인별 수준 차이로 인한 학습 속도 불균형',
+    '환경 세팅 오류 발생 시 수업 진행 지연',
+    '일부 학생의 낮은 자기주도성',
+  ],
+  try: [
+    '개별 맞춤형 과제 및 멘토링 전략 도입',
+    '사전 환경 세팅 가이드 + USB 백업 준비',
+    '빠른 학생을 위한 추가 챌린지 태스크 제공',
+    '페어 프로그래밍 활성화',
+  ],
+};
+---
+
+<section id="metrics" class="py-24 bg-white">
+  <div class="section-wrapper">
+    <div class="reveal text-center mb-4">
+      <span class="badge bg-green-100 text-green-700">📊 성과</span>
+    </div>
+    <h2 class="reveal section-title">학습 성과 지표</h2>
+    <p class="reveal section-subtitle">
+      5D PBL 커리큘럼의 성공을 측정하는 4가지 핵심 지표
+    </p>
+
+    <!-- Metrics cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+      {metrics.map(m => (
+        <div class="reveal metric-card">
+          <div class={`w-14 h-14 rounded-2xl bg-gradient-to-br ${m.bg} flex items-center justify-center text-2xl mx-auto mb-3 shadow-lg`}>
+            {m.icon}
+          </div>
+          <div class={`text-4xl font-black ${m.color} mb-1`} data-count data-target={m.value} data-suffix={m.suffix}>
+            0{m.suffix}
+          </div>
+          <div class="font-bold text-deep text-sm mb-1">{m.label}</div>
+          <div class="text-slate-400 text-xs">{m.desc}</div>
+          <!-- Progress bar -->
+          <div class="progress-bar mt-3">
+            <div class={`progress-bar-fill ${m.barColor}`} style={`width: ${m.value <= 5 ? m.value/5*100 : m.value}%`}></div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Evaluation rubric -->
+    <div class="reveal mb-16">
+      <h3 class="text-2xl font-black text-deep text-center mb-8">📋 평가 기준 (루브릭)</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- 과정 평가 -->
+        <div class="card p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-gradient flex items-center justify-center text-xl shadow">⚙️</div>
+            <div>
+              <h4 class="font-black text-deep">과정 평가</h4>
+              <div class="text-2xl font-black text-primary">60%</div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            {[
+              {label: 'TODO 완성도',  pct: 20, color: 'bg-blue-400'},
+              {label: '수업 참여도',  pct: 20, color: 'bg-indigo-400'},
+              {label: '플레이테스트', pct: 10, color: 'bg-purple-400'},
+              {label: '회고 작성',    pct: 10, color: 'bg-violet-400'},
+            ].map(item => (
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-slate-600">{item.label}</span>
+                  <span class="font-bold text-primary">{item.pct}%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class={`progress-bar-fill ${item.color}`} style={`width: ${item.pct*100/60}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- 결과 평가 -->
+        <div class="card p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-green-gradient flex items-center justify-center text-xl shadow">🏆</div>
+            <div>
+              <h4 class="font-black text-deep">결과 평가</h4>
+              <div class="text-2xl font-black text-secondary">40%</div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            {[
+              {label: '게임 완성도',    pct: 20, color: 'bg-green-400'},
+              {label: 'AC 달성도',      pct: 10, color: 'bg-emerald-400'},
+              {label: '창의성/개선',    pct: 10, color: 'bg-teal-400'},
+            ].map(item => (
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-slate-600">{item.label}</span>
+                  <span class="font-bold text-secondary">{item.pct}%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class={`progress-bar-fill ${item.color}`} style={`width: ${item.pct*100/40}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPT Retrospective -->
+    <div class="reveal">
+      <h3 class="text-2xl font-black text-deep text-center mb-8">🔄 KPT 회고</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card p-6 kpt-keep">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-2xl">💚</span>
+            <h4 class="font-black text-green-600">Keep</h4>
+            <span class="text-slate-400 text-sm">(유지할 것)</span>
+          </div>
+          <ul class="space-y-2">
+            {kpt.keep.map(item => (
+              <li class="flex gap-2 text-sm text-slate-600">
+                <span class="text-green-500 shrink-0">✓</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="card p-6 kpt-problem">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-2xl">🔴</span>
+            <h4 class="font-black text-red-600">Problem</h4>
+            <span class="text-slate-400 text-sm">(개선 필요)</span>
+          </div>
+          <ul class="space-y-2">
+            {kpt.problem.map(item => (
+              <li class="flex gap-2 text-sm text-slate-600">
+                <span class="text-red-400 shrink-0">!</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="card p-6 kpt-try">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-2xl">💙</span>
+            <h4 class="font-black text-blue-600">Try</h4>
+            <span class="text-slate-400 text-sm">(시도할 것)</span>
+          </div>
+          <ul class="space-y-2">
+            {kpt.try.map(item => (
+              <li class="flex gap-2 text-sm text-slate-600">
+                <span class="text-blue-400 shrink-0">→</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

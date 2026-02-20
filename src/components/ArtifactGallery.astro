@@ -1,0 +1,287 @@
+---
+const artifacts = [
+  {
+    id: 'prd',
+    icon: '📋', color: 'from-blue-500 to-blue-700', border: 'border-blue-200', badge: 'bg-blue-50 text-blue-600',
+    title: 'PBL PRD 문서',
+    subtitle: '에듀케이터 PRD + 루브릭 완전판',
+    desc: '5D PBL 방법론을 적용한 16주 pygame 러너 게임 커리큘럼의 완전한 제품 요구사항 문서. 페르소나 분석, 사용자 스토리, 루브릭 평가 기준까지 포함.',
+    tags: ['PDF', 'PRD', '루브릭', '페르소나'],
+    fileType: 'PDF',
+    fileSize: '13.2 MB',
+    pages: '32페이지',
+    downloadLabel: 'PRD 문서 다운로드',
+    downloadHref: '#',
+    previewCode: `문서명: 16주 pygame 러너 게임
+5D PBL 완전판(PRD+루브릭)
+
+팀명: 러너메이커
+팀원: 오수진, 이주원
+
+성공 지표:
+✅ 완수율 90% 이상
+✅ AC 달성률 80% 이상
+✅ 만족도 4.5/5.0 이상`,
+  },
+  {
+    id: 'lesson',
+    icon: '📚', color: 'from-purple-500 to-purple-700', border: 'border-purple-200', badge: 'bg-purple-50 text-purple-600',
+    title: '교사용 수업계획서',
+    subtitle: '16차시 상세 수업 플랜',
+    desc: '차시별 수업 흐름, 산출물, 완료 조건, 교사 팁이 포함된 16차시 완전한 교사용 가이드. 배포파일 활용 방법 및 FAQ 포함.',
+    tags: ['수업계획서', '16차시', '교사용', '100분'],
+    fileType: 'PDF/Markdown',
+    fileSize: '2.4 MB',
+    pages: '25페이지',
+    downloadLabel: '수업계획서 다운로드',
+    downloadHref: '#',
+    previewCode: `1차시: 오리엔테이션 & 환경 세팅
+5차시: Discover - pygame 맛보기
+6차시: Define - MVP + 상태 관리
+7차시: Design - 플레이어 이동/점프
+8~10차시: Develop 스프린트
+11차시: Deliver - 발표 + 플레이테스트
+12~15차시: 나만의 러너 제작
+16차시: 최종 발표회 + KPT 회고`,
+  },
+  {
+    id: 'boot',
+    icon: '🐍', color: 'from-green-500 to-emerald-700', border: 'border-green-200', badge: 'bg-green-50 text-green-600',
+    title: 'runner_00_boot.py',
+    subtitle: '5차시 배포파일 | D1 Discover',
+    desc: '게임 루프의 기초를 익히는 첫 번째 배포 파일. 6개의 TODO 빈칸 채우기로 pygame 창 생성, ESC 종료, FPS 제한을 구현합니다.',
+    tags: ['Python', 'pygame', 'TODO×6', '5차시'],
+    fileType: '.py',
+    fileSize: '2.1 KB',
+    pages: '6개 TODO',
+    downloadLabel: 'boot.py 다운로드',
+    downloadHref: '#',
+    previewCode: `import pygame
+pygame.init()
+
+# TODO 1-1: 화면 크기 설정
+screen = pygame.display.set_mode(??)
+pygame.display.set_caption("러너 게임")
+
+# TODO 1-2: 시계 객체 생성
+clock = ??
+
+# 게임 루프
+running = True
+while running:
+    for event in pygame.event.get():
+        # TODO 1-3: ESC 종료 처리
+        ??`,
+  },
+  {
+    id: 'state',
+    icon: '🔄', color: 'from-indigo-500 to-indigo-700', border: 'border-indigo-200', badge: 'bg-indigo-50 text-indigo-600',
+    title: 'runner_01~05.py',
+    subtitle: '6~10차시 배포파일 시리즈',
+    desc: '상태 관리 → 플레이어 → 장애물 → 충돌 → 완성까지 단계적으로 구현하는 5개 파일. 총 83개 TODO로 점진적 학습을 보장합니다.',
+    tags: ['Python', 'TODO×83', '상태관리', '충돌감지'],
+    fileType: '.py × 5',
+    fileSize: '24 KB',
+    pages: '83개 TODO',
+    downloadLabel: '배포파일 묶음 다운로드',
+    downloadHref: '#',
+    previewCode: `# runner_01_state.py (TODO ×15)
+game_state = "START"  # START/PLAY/GAMEOVER
+
+# runner_02_player.py (TODO ×14)
+GRAVITY = ??       # TODO 7-1
+JUMP_STRENGTH = ?? # TODO 7-1
+
+# runner_03_obstacle.py (TODO ×18)
+obstacles = []     # 장애물 리스트 관리
+
+# runner_04_collision.py (TODO ×15)
+if player.rect.colliderect(obs): ??
+
+# runner_05_complete.py (TODO ×21)
+score += ??        # 시간 기반 점수`,
+  },
+  {
+    id: 'final',
+    icon: '🏆', color: 'from-amber-500 to-orange-600', border: 'border-amber-200', badge: 'bg-amber-50 text-amber-700',
+    title: 'runner_game_final_complete.py',
+    subtitle: '정답 파일 (교사용)',
+    desc: '모든 TODO가 해결된 최종 완성 파일. 교사 시연 및 학생 참고용. 모든 학습 내용이 주석으로 상세히 정리되어 있습니다.',
+    tags: ['Python', '완성본', '교사용', '주석 포함'],
+    fileType: '.py',
+    fileSize: '8.7 KB',
+    pages: '전체 완성',
+    downloadLabel: '완성 파일 다운로드',
+    downloadHref: '#',
+    previewCode: `# ==========================================
+# runner_game_final_complete.py
+# 16주 PBL 러너 게임 - 완성본
+# 팀: 러너메이커 | ⚠️ 학생 배포 금지
+# ==========================================
+
+import pygame, sys, random
+
+# 화면 설정
+WIDTH, HEIGHT = 800, 400
+GRAVITY = 0.6    # ← 학습 포인트
+JUMP_STRENGTH = -12
+
+# 게임 상태 딕셔너리
+game = { "state": "START", "score": 0, "speed": 5 }`,
+  },
+  {
+    id: 'playtest',
+    icon: '✅', color: 'from-teal-500 to-cyan-600', border: 'border-teal-200', badge: 'bg-teal-50 text-teal-600',
+    title: 'PLAYTEST_CHECKLIST.md',
+    subtitle: '플레이테스트 체크리스트',
+    desc: '11차시 Deliver 단계에서 사용하는 플레이테스트 체크리스트. 30초 내 조작 이해 달성을 목표로 외부 테스터의 피드백을 구조화합니다.',
+    tags: ['Markdown', '플레이테스트', '11차시', '체크리스트'],
+    fileType: '.md',
+    fileSize: '1.2 KB',
+    pages: '체크리스트',
+    downloadLabel: '체크리스트 다운로드',
+    downloadHref: '#',
+    previewCode: `# 플레이테스트 체크리스트
+## 테스터 정보
+- 이름: ___________
+- 파이썬 경험: 없음 / 조금 / 많이
+
+## 30초 조작 이해 체크
+- [ ] 게임 시작 방법을 알았나요?
+- [ ] 점프 타이밍을 이해했나요?
+- [ ] 게임오버 후 재시작을 알았나요?
+
+## 피드백
+👍 좋았던 점: ___________
+💡 개선 제안: ___________
+⭐ 별점 (5점 만점): ___`,
+  },
+  {
+    id: 'kpt',
+    icon: '🔄', color: 'from-rose-500 to-pink-600', border: 'border-rose-200', badge: 'bg-rose-50 text-rose-600',
+    title: 'KPT_TEMPLATE.md',
+    subtitle: 'KPT 회고 템플릿',
+    desc: '5D PBL Deliver 단계의 핵심 도구. Keep(지속), Problem(문제), Try(시도) 3개 영역으로 학습을 성찰하고 다음 스프린트를 계획합니다.',
+    tags: ['Markdown', 'KPT 회고', '애자일', '성찰'],
+    fileType: '.md',
+    fileSize: '0.9 KB',
+    pages: '회고 템플릿',
+    downloadLabel: 'KPT 템플릿 다운로드',
+    downloadHref: '#',
+    previewCode: `# KPT 회고 템플릿
+## 날짜: __________ | 차시: __차시
+
+## 💚 Keep (잘 된 것, 계속 유지)
+- 예: 매 차시 TODO 먼저 혼자 시도함
+- 예: print()로 변수 확인하는 습관
+
+## 🔴 Problem (아쉬웠던 점, 문제)
+- 예: 에러 메시지를 끝까지 안 읽음
+- 예: 시간 부족으로 테스트 생략
+
+## 💙 Try (다음에 시도할 것)
+- 예: 에러 발생 시 3줄 이상 읽기
+- 예: 구현 전 의사코드 먼저 작성`,
+  },
+];
+---
+
+<section id="artifacts" class="py-24 bg-white">
+  <div class="section-wrapper">
+    <div class="reveal text-center mb-4">
+      <span class="badge bg-accent/10 text-amber-700">📁 제작물</span>
+    </div>
+    <h2 class="reveal section-title">강사 제작물 갤러리</h2>
+    <p class="reveal section-subtitle">
+      16주 PBL 커리큘럼을 위해 직접 제작한 모든 교육 자료입니다.<br/>
+      배포파일, 수업계획서, 평가 도구까지 완전한 패키지
+    </p>
+
+    <!-- Filter tabs -->
+    <div class="reveal flex justify-center flex-wrap gap-3 mb-10">
+      {[
+        {id:'all', label:'전체 보기', emoji:'📂'},
+        {id:'doc', label:'문서', emoji:'📄'},
+        {id:'code', label:'코드', emoji:'🐍'},
+        {id:'tool', label:'도구', emoji:'🔧'},
+      ].map(tab => (
+        <button class="badge border border-slate-200 bg-white text-slate-600 hover:bg-primary hover:text-white hover:border-primary transition-all cursor-pointer py-2 px-4" data-filter={tab.id}>
+          <span>{tab.emoji}</span> {tab.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Artifact cards grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="artifacts-grid">
+      {artifacts.map(a => (
+        <div class={`artifact-card reveal card overflow-hidden hover:scale-[1.02] border ${a.border}`}>
+          <!-- Card header -->
+          <div class={`bg-gradient-to-br ${a.color} p-5 text-white`}>
+            <div class="flex items-start justify-between mb-3">
+              <span class="artifact-icon text-4xl">{a.icon}</span>
+              <div class="text-right">
+                <div class="bg-white/20 text-xs px-2 py-0.5 rounded font-mono">{a.fileType}</div>
+                <div class="text-white/70 text-xs mt-1">{a.fileSize}</div>
+              </div>
+            </div>
+            <h3 class="font-black text-base leading-tight">{a.title}</h3>
+            <p class="text-white/80 text-xs mt-1">{a.subtitle}</p>
+          </div>
+
+          <!-- Card body -->
+          <div class="p-5">
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">{a.desc}</p>
+
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              {a.tags.map(t => <span class={`badge ${a.badge} text-[10px] py-0.5`}>{t}</span>)}
+            </div>
+
+            <!-- Code preview -->
+            <div class="code-block mb-4 text-[11px] max-h-32 overflow-hidden relative">
+              <pre class="text-green-300">{a.previewCode}</pre>
+              <div class="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-[#0F172A] to-transparent"></div>
+            </div>
+
+            <!-- Meta info -->
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+              <span>📄 {a.pages}</span>
+              <span>💾 {a.fileSize}</span>
+            </div>
+
+            <!-- Download button -->
+            <a href={a.downloadHref} class={`flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gradient-to-r ${a.color} text-white text-sm font-bold hover:opacity-90 transition-opacity`}>
+              ⬇️ {a.downloadLabel}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bundle download CTA -->
+    <div class="reveal mt-12 bg-gradient-to-r from-deep to-primary-dark rounded-3xl p-8 text-white text-center">
+      <div class="text-4xl mb-3">📦</div>
+      <h3 class="text-2xl font-black mb-2">전체 패키지 다운로드</h3>
+      <p class="text-blue-200 mb-6">PRD, 수업계획서, Python 파일 7개, Markdown 템플릿 2개<br/>모든 제작물을 ZIP으로 한 번에 받으세요</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#" class="btn-primary bg-accent hover:bg-accent-dark text-deep">
+          📦 전체 ZIP 다운로드
+        </a>
+        <a href="#" class="btn-outline border-white/40 text-white hover:bg-white hover:text-deep">
+          📖 사용 가이드 보기
+        </a>
+      </div>
+      <p class="text-blue-300 text-sm mt-4">🔒 상업적 이용 시 문의 필요 | 교육 목적 자유 이용 가능</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple filter (show/hide cards by category)
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('bg-primary','text-white','border-primary'));
+      btn.classList.add('bg-primary','text-white','border-primary');
+    });
+  });
+</script>

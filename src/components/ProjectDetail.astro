@@ -1,0 +1,165 @@
+---
+const stages = [
+  {
+    id: 'D1', color: 'bg-blue-500', light: 'bg-blue-50 border-blue-200', text: 'text-blue-600',
+    title: 'Discover', subtitle: '발견', session: '5차시',
+    emoji: '🔍', file: 'runner_00_boot.py',
+    todo: '6개 TODO',
+    desc: '러너 게임을 탐색하고 pygame 기본 구조를 이해합니다. 게임 루프의 개념을 학습하고 빈 러너 화면을 완성합니다.',
+    outcomes: ['게임 창 생성', 'ESC 종료 구현', 'FPS 60 제한', '게임 루프 이해'],
+    ac: 'pygame 창 실행 + 안정적 루프 동작',
+  },
+  {
+    id: 'D2', color: 'bg-purple-500', light: 'bg-purple-50 border-purple-200', text: 'text-purple-600',
+    title: 'Define', subtitle: '정의', session: '6차시',
+    emoji: '📐', file: 'runner_01_state.py',
+    todo: '15개 TODO',
+    desc: 'MVP를 정의하고 게임 상태(START/PLAY/GAMEOVER)를 설계합니다. 딕셔너리와 리스트로 게임 데이터를 구조화합니다.',
+    outcomes: ['상태 전환 구현', 'SPACE로 시작', 'GAMEOVER 재시작', '변수/리스트 활용'],
+    ac: 'START 화면 + 상태 전환 완성',
+  },
+  {
+    id: 'D3', color: 'bg-green-500', light: 'bg-green-50 border-green-200', text: 'text-green-600',
+    title: 'Design', subtitle: '설계', session: '7차시',
+    emoji: '🎨', file: 'runner_02_player.py',
+    todo: '14개 TODO',
+    desc: '플레이어 이동과 점프 로직을 설계하고 구현합니다. 중력(GRAVITY)과 점프 강도(JUMP_STRENGTH)를 튜닝합니다.',
+    outcomes: ['SPACE 점프 구현', '공중 점프 방지', '중력 시뮬레이션', '손맛 조절'],
+    ac: '점프 가능한 캐릭터 + 공중 점프 방지',
+  },
+  {
+    id: 'D4', color: 'bg-orange-500', light: 'bg-orange-50 border-orange-200', text: 'text-orange-600',
+    title: 'Develop', subtitle: '개발', session: '8~10차시',
+    emoji: '⚙️', file: 'runner_03~05.py',
+    todo: '54개 TODO',
+    desc: '3회 스프린트로 장애물 시스템, 충돌 감지, 점수/난이도 시스템을 완성합니다. 메모리 관리와 디버그 모드를 학습합니다.',
+    outcomes: ['장애물 스폰/이동/삭제', '충돌 감지 + 게임오버', '시간 기반 점수', '동적 난이도 증가'],
+    ac: '완성된 러너 게임 v1.0',
+  },
+  {
+    id: 'D5', color: 'bg-red-500', light: 'bg-red-50 border-red-200', text: 'text-red-600',
+    title: 'Deliver', subtitle: '전달', session: '11차시',
+    emoji: '🚀', file: 'PLAYTEST_CHECKLIST.md + KPT_TEMPLATE.md',
+    todo: '체크리스트 + 회고',
+    desc: '팀 데모 발표 후 상호 플레이테스트를 진행합니다. KPT 회고를 통해 개선점을 도출하고 12~15차시 개인 프로젝트 계획을 수립합니다.',
+    outcomes: ['팀 데모 발표', '상호 플레이테스트', 'KPT 회고 작성', '개선 백로그 수립'],
+    ac: '외부 테스터가 30초 내 조작 이해',
+  },
+];
+---
+
+<section id="project" class="py-24 bg-surface">
+  <div class="section-wrapper">
+    <div class="reveal text-center mb-4">
+      <span class="badge bg-secondary/10 text-secondary">🧭 방법론</span>
+    </div>
+    <h2 class="reveal section-title">5D PBL 프로젝트</h2>
+    <p class="reveal section-subtitle">
+      Discover → Define → Design → Develop → Deliver<br/>
+      5단계 프로젝트 기반 학습으로 실전 게임 개발을 완성합니다
+    </p>
+
+    <!-- 5D overview badges -->
+    <div class="reveal flex justify-center flex-wrap gap-3 mb-16">
+      {stages.map(s => (
+        <a href={`#stage-${s.id}`} class={`flex items-center gap-2 px-4 py-2 rounded-full border ${s.light} ${s.text} font-bold text-sm hover:scale-105 transition-transform cursor-pointer`}>
+          <span>{s.emoji}</span>
+          <span>{s.id} {s.title}</span>
+        </a>
+      ))}
+    </div>
+
+    <!-- Stage cards -->
+    <div class="relative">
+      <!-- Vertical line (desktop) -->
+      <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-400 via-green-400 to-red-400 -translate-x-1/2 opacity-30"></div>
+
+      <div class="space-y-12">
+        {stages.map((stage, idx) => (
+          <div id={`stage-${stage.id}`} class={`reveal grid md:grid-cols-2 gap-8 items-center ${idx % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''}`}>
+            <!-- Text side -->
+            <div class={`card p-8 hover:border-opacity-50 border ${stage.light}`}>
+              <div class="flex items-center gap-4 mb-4">
+                <div class={`step-dot ${stage.color} text-lg`}>{stage.emoji}</div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class={`font-black text-xl ${stage.text}`}>{stage.id}</span>
+                    <span class="font-black text-xl text-deep">{stage.title}</span>
+                    <span class={`badge ${stage.light} ${stage.text} text-[10px]`}>{stage.subtitle}</span>
+                  </div>
+                  <div class="text-slate-400 text-sm">{stage.session} | 📄 {stage.file}</div>
+                </div>
+              </div>
+              <p class="text-slate-600 leading-relaxed mb-4">{stage.desc}</p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                {stage.outcomes.map(o => <span class="tag text-xs">{o}</span>)}
+              </div>
+              <div class={`flex items-center gap-2 p-3 rounded-xl ${stage.light} border ${stage.light.split(' ')[1]}`}>
+                <span>✅</span>
+                <span class={`text-sm font-semibold ${stage.text}`}>AC: {stage.ac}</span>
+              </div>
+            </div>
+
+            <!-- Visual side -->
+            <div class="flex justify-center">
+              <div class={`w-48 h-48 rounded-3xl ${stage.color} flex flex-col items-center justify-center text-white shadow-xl hover:scale-110 transition-transform`}>
+                <span class="text-6xl mb-2">{stage.emoji}</span>
+                <span class="font-black text-lg">{stage.id}</span>
+                <span class="text-white/80 text-sm">{stage.title}</span>
+                <span class="bg-white/20 rounded-full px-3 py-1 text-xs mt-2">{stage.todo}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Target personas -->
+    <div class="reveal mt-20">
+      <h3 class="text-2xl font-black text-deep text-center mb-8">🎯 타겟 학습자</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        {[
+          {
+            name: '김코딩', grade: '중학교 1학년', emoji: '🧑‍💻',
+            color: 'from-blue-500 to-blue-700',
+            wants: ['게임처럼 재미있는 학습', '실제 작동하는 결과물', '나만의 확장 기능'],
+            fears: ['혼자 해결하기 어려운 코드', '에러 수정의 막막함', '흥미 상실'],
+            traits: ['게임 좋아함', '프로그래밍 경험 ×', '에러 두려움'],
+          },
+          {
+            name: '김러너', grade: '초등 5~6학년', emoji: '🚀',
+            color: 'from-green-500 to-green-700',
+            wants: ['캐릭터/배경 커스터마이징', '친구와 플레이테스트', '체크리스트로 성취 확인'],
+            fears: ['긴 에러 메시지', '복잡한 수학 공식', '친구보다 느린 진도'],
+            traits: ['즉각 피드백 선호', '구현 우선형', '가시적 보상 중시'],
+          },
+        ].map(p => (
+          <div class="card overflow-hidden">
+            <div class={`bg-gradient-to-r ${p.color} p-6 text-white`}>
+              <div class="flex items-center gap-4">
+                <span class="text-5xl">{p.emoji}</span>
+                <div>
+                  <h4 class="text-xl font-black">{p.name}</h4>
+                  <p class="text-white/80">{p.grade}</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-3">
+                {p.traits.map(t => <span class="bg-white/20 px-2 py-0.5 rounded-full text-xs">{t}</span>)}
+              </div>
+            </div>
+            <div class="p-6 grid grid-cols-2 gap-4">
+              <div>
+                <div class="text-xs font-bold text-green-600 mb-2">✅ 원하는 것</div>
+                {p.wants.map(w => <div class="text-sm text-slate-600 mb-1">• {w}</div>)}
+              </div>
+              <div>
+                <div class="text-xs font-bold text-red-500 mb-2">⚠️ 두려워하는 것</div>
+                {p.fears.map(f => <div class="text-sm text-slate-600 mb-1">• {f}</div>)}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
